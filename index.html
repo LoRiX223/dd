@@ -21,6 +21,7 @@
 .calendar button.chosen{background:#527cc3;border-color:#a6c8ff;color:#fff;font-weight:700}
 .calendar button.chosen i{color:#fff}
 .calendar button.in-range{background:#294366;border-color:#45679c}
+.period-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.period-stats .period-money{grid-column:auto}.period-money strong{font-size:clamp(20px,5vw,32px)}
 </style></head><body><div id="app"></div><script>
 const root=document.querySelector('#app');
 const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -68,7 +69,7 @@ function calendar(){
     <div class="calendar">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<small>${x}</small>`).join('')}${cells}</div>
     <div class="period-shortcuts"><button data-period="today">Сегодня</button><button data-period="week">Эта неделя</button><button data-period="month">Этот месяц</button></div>
   </article>
-  <article class="period-summary"><small>${fmt(calFrom)} — ${fmt(calTo)} · ${admin()?'Вся студия':e(worker)}</small><div class="period-stats"><div><small>Машин принято</small><strong>${valid?visits.length:'—'}</strong></div><div><small>Машин завершено</small><strong>${valid?done.length:'—'}</strong></div><div class="period-money"><small>${admin()?'Выручка за период':'Мой заработок'}</small><strong>${valid?money(revenue):'—'}</strong></div></div><small>Машины считаются по заказам; заработок — по дате завершения работ.</small></article>
+  <article class="period-summary"><small>${fmt(calFrom)} — ${fmt(calTo)} · ${admin()?'Вся студия':e(worker)}</small><div class="period-stats"><div><small>Машин завершено</small><strong>${valid?done.length:'—'}</strong></div><div class="period-money"><small>${admin()?'Выручка за период':'Мой заработок'}</small><strong>${valid?money(revenue):'—'}</strong></div></div><small>Машины считаются по заказам; заработок — по дате завершения работ.</small></article>
   <div class="line"><h2>Машины за период</h2><small>${valid?visits.length:0} заказов</small></div>${valid?(visits.slice().sort((a,b)=>(b.date+' '+b.time).localeCompare(a.date+' '+a.time)).map(card).join('')||'<div class="empty">Нет заказов за этот период</div>'):'<div class="empty">Выберите корректный период</div>'}`;
 }
 function catalog(){return `<h1>Услуги</h1>${admin()?`<article><h2>Добавить услугу</h2><form id="service">${field('Название',inp('name','','required'))}<div class="twocol">${field('Категория',inp('category','','required'))}${field('Цена, ₽',inp('price','','type="number" min="0" step="0.01" required'))}</div>${field('Длительность, мин',inp('minutes',60,'type="number" min="1" required'))}<button class="primary">Добавить услугу</button></form></article>`:''}${[...new Set(state.services.map(s=>s.category))].map(c=>`<h3>${e(c)}</h3><article>${state.services.map((s,i)=>s.category!==c?'':`<div class="line item"><div class="grow">${e(s.name)}<small>${s.minutes} мин</small></div>${admin()?`<label class="inlineprice"><input data-catalog="${i}" type="number" min="0" step="0.01" value="${s.price}"> ₽</label>`:money(s.price)}</div>`).join('')}</article>`).join('')}`}
