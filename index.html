@@ -42,7 +42,7 @@ a{color:var(--coral);text-decoration:none}
 .icon{vertical-align:middle;flex-shrink:0}
 .primary,button.selected{background:var(--coral);color:#1c1515;font-weight:600}
 .primary{min-height:44px;padding:11px 18px}
-.iconbtn,.link,.soft,.logo,.profile,.happy,.view,.price,.line-name,.back,.textbtn{min-height:unset;padding:0;background:transparent}
+.iconbtn,.link,.soft,.logo,.profile,.view,.price,.line-name,.back,.textbtn{min-height:unset;padding:0;background:transparent}
 .link,.textbtn{color:var(--coral);min-height:32px;font-size:14px}
 .iconbtn{color:var(--muted);height:34px;width:34px;flex-shrink:0}
 .wide{width:100%}
@@ -60,13 +60,9 @@ nav{height:100%;display:flex;align-items:stretch;gap:12px}
 nav button{position:relative;color:#b2b4c1;background:none;border-radius:0;font-weight:500;gap:9px;padding:0 14px}
 nav button.on{color:var(--coral);font-weight:600}
 nav button.on:after{content:'';position:absolute;left:8px;right:8px;bottom:-1px;height:3px;background:currentColor;border-radius:3px 3px 0 0}
-.account{gap:20px}
-.happy,.profile i{border:1px solid #ffffff38;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
-.face{width:26px;height:26px}.f0{color:#5bbd9e}.f1{color:#d5d6dd}.f2{color:#ed8973}
 .profile{gap:10px;text-align:right}
-.profile span{padding-left:20px;border-left:1px solid #ffffff1f}
 .profile small{font-size:12px;margin-top:3px}
-.profile i{background:#373949;border:0}
+.profile i{background:#373949;border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
 .profile>.icon{color:var(--muted)}
 main.wrap{padding:34px 0 calc(32px + env(safe-area-inset-bottom))}
 main.visits{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
@@ -163,9 +159,6 @@ dialog>.heading{margin-bottom:20px}
 dialog>.heading button{background:#282a37}
 dialog .buttons{justify-content:end;flex-wrap:wrap}
 dialog small:empty{display:none}
-.moods{display:flex;justify-content:center;gap:12px;padding:12px 0 28px}
-.moods button{padding:4px;border-radius:50%;background:none;border:2px solid transparent}
-.moods .face{width:50px;height:50px}.moods [aria-pressed=true]{border-color:white}
 #toast{position:fixed;left:50%;transform:translate(-50%,7px);bottom:calc(105px + env(safe-area-inset-bottom));background:#f7f6fb;color:#1b1b20;font-weight:500;font-size:14px;max-width:90%;width:max-content;padding:12px 20px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;box-shadow:0 6px 25px #0005;border-radius:13px;text-align:center;z-index:10}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 /* Приём */
@@ -278,7 +271,7 @@ h1.cash{font-size:30px;margin-top:8px}
 #paper{display:none}
 @media(max-width:1180px){
   .wrap{width:93%}.cards{gap:14px}.visit-top{gap:12px}.visit{padding:15px}.model{font-size:16px}
-  .view{gap:7px}.account{gap:12px}.profile span{padding-left:12px}.bar{gap:15px}nav{gap:3px}nav button{padding:0 10px}
+  .view{gap:7px}.bar{gap:15px}nav{gap:3px}nav button{padding:0 10px}
 }
 @media(max-width:1090px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -287,7 +280,7 @@ h1.cash{font-size:30px;margin-top:8px}
 }
 @media(max-width:850px){
   .wrap{width:94%}.bar{gap:6px}.cards{gap:12px}.visit{padding:14px}.visit-top{gap:12px}.view{gap:8px}
-  .account{gap:8px}.logo{font-size:20px;gap:5px}.logo svg{width:30px}
+  .logo{font-size:20px;gap:5px}.logo svg{width:30px}
   nav button{padding:0 7px;font-size:14px}.search{width:248px}
   .model{font-size:16px}.box-filter{width:40px;padding:0;justify-content:center}.box-filter span,.box-filter>svg:last-of-type{display:none}
 }
@@ -297,7 +290,7 @@ h1.cash{font-size:30px;margin-top:8px}
   .mast{background:none;border:0}
   .bar{flex-direction:column;height:auto;gap:8px;padding-top:13px}
   .logo{display:none}.account{width:100%;order:-1;position:relative}
-  .happy{position:absolute;left:2px;z-index:1}.profile{flex:1;padding:0 44px;min-height:44px}
+  .profile{flex:1;padding:0 44px;min-height:44px}
   .profile i{position:absolute;right:2px;background:none;border:1px solid #ffffff3b;height:36px;width:36px}
   .profile span{display:block;text-align:center;padding:0;border:0}.profile b{font-size:18px;font-weight:500;line-height:1.13}
   .profile small{font-size:12px;margin:2px 0 0}
@@ -615,7 +608,6 @@ const paths={
 };
 const icon=(key,size=19)=>`<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
 const logo=`<svg width="37" height="32" viewBox="0 0 39 32" fill="currentColor" aria-hidden="true"><path d="M10 4h16a12 12 0 0 1 0 24H1l9.4-16h7.8l-5.8 10H25a6 6 0 1 0 0-12H6.5Z"/><path d="M20.6 12H25a4 4 0 0 1 0 8h-9Z"/></svg>`;
-const face=i=>`<svg class="face f${i}" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.3" fill="currentColor"/><g fill="#282d39"><circle cx="11" cy="13" r="2"/><circle cx="21" cy="13" r="2"/></g><path d="${['M10 19q6 8 12 0','M11 21h10','M10 23q6-8 12 0'][i]}" stroke="#282d39" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`;
 const opt=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${e(x)}</option>`).join('');
 const field=(s,h,cls='')=>`<label class="field ${cls}"><span>${s}</span>${h}</label>`;
 const input=(name,value='',attr='')=>`<input name="${name}" value="${e(value)}" ${attr}>`;
@@ -638,14 +630,12 @@ function confirmAction(title,text,label,action){
   $('#confirm').onclick=()=>{modal.close();action()};
 }
 
-let mood=loadLocal('detailos-mood')??0;
 function header(){
   const identity=admin()?'Александр':worker;
   return `<header class="mast"><div class="wrap bar">
     <button class="logo" data-page="0" aria-label="DetailOS · Заказы">${logo}<span>Detail<span>OS</span></span></button>
     <nav aria-label="Основное меню">${pages.map((p,i)=>`<button data-page="${i}" class="${page===p?'on':''}" ${page===p?'aria-current="page"':''}>${icon(['orders','calendar','service','wallet'][i])}${p}</button>`).join('')}</nav>
     <div class="account">
-      <button class="happy" id="feedback" aria-label="Оценить смену">${face(mood)}</button>
       <button class="profile" id="profile" aria-label="Профиль и выбор роли">
         <span><b>${e(identity)}</b><small>${role}</small></span><i>${icon('profile',26)}</i>${icon('down',15)}
       </button>
@@ -656,13 +646,9 @@ function profile(){
   popup('Профиль',`<div class="stack">
     ${field('Режим работы',`<select id="role">${opt(['Администратор','Сотрудник'],role)}</select>`)}
     ${!admin()?field('Сотрудник',`<select id="worker">${opt(staffNames(),worker)}</select>`):''}
-    <small>Демо-режим. Заказы, фото и оценки сохраняются в этом браузере. Используй тестовые данные.</small>
+    <small>Демо-режим. Заказы и фото сохраняются в этом браузере. Используй тестовые данные.</small>
     <button data-dismiss class="primary">Готово</button>
   </div>`);
-}
-function feedback(){
-  popup('Как прошла смена?',`<div class="moods">${['Хорошо','Обычно','Плохо'].map((l,i)=>`<button aria-label="${l}" aria-pressed="${mood===i}" data-mood="${i}">${face(i)}</button>`).join('')}</div>
-    <button class="primary wide" id="rate-shift">Поставить оценку</button>`);
 }
 function progress(o){
   if(!['В работе','Ожидание'].includes(o.status))return '';
@@ -1343,10 +1329,7 @@ document.addEventListener('click',ev=>{
   if(photoBusy){message('Дождись сохранения фото');return}
   if('page' in d){toPage(+d.page);return}
   if(id==='profile'){profile();return}
-  if(id==='feedback'){feedback();return}
-  if('mood' in d){modal.querySelectorAll('[data-mood]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
-  if(id==='rate-shift'){mood=+modal.querySelector('[aria-pressed="true"]').dataset.mood;storeLocal('detailos-mood',mood);modal.close();message('Оценка сохранена')}
-  else if('filter' in d){statusTab=+d.filter;query='';render(true);return}
+  if('filter' in d){statusTab=+d.filter;query='';render(true);return}
   else if('window' in d){if(+d.window===5){selectRange();return}period[statusTab]=+d.window;query=''}
   else if(id==='clear'){query=''}
   else if(d.open){visit(d.open,!!d.bill);return}
